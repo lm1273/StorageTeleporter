@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Containers/Ticker.h"
 #include "Modules/ModuleManager.h"
+#include "STWidgetController.h"
 
 class FStorageTeleporterModule : public IModuleInterface
 {
@@ -13,8 +14,11 @@ public:
 	virtual void ShutdownModule() override;
 
 private:
-	bool RepairRegistries(float DeltaTime);
-	void RepairWorld(class UWorld* World);
+	bool TickSubsystems(float DeltaTime);
+	bool TickWidgets(float DeltaTime);
+	void EnsureWorldRegistrations(class UWorld* World);
 
-	FTSTicker::FDelegateHandle RegistryRepairTickerHandle;
+	FTSTicker::FDelegateHandle SubsystemTickerHandle;
+	FTSTicker::FDelegateHandle WidgetTickerHandle;
+	FSTWidgetManager WidgetManager;
 };
